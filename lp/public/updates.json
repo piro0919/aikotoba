@@ -11,6 +11,11 @@
           "version": "0.2.0",
           "update_link": "https://github.com/piro0919/aikotoba/releases/download/v0.2.0/aikotoba-0.2.0.xpi",
           "update_hash": "sha256:22aa984c88612cec7dbf620ce4fb7ab0646e592fbc21b4f0cfaa14f5530a7c89"
+        },
+        {
+          "version": "0.3.0",
+          "update_link": "https://github.com/piro0919/aikotoba/releases/download/v0.3.0/aikotoba-0.3.0.xpi",
+          "update_hash": "sha256:095cd9ba3156ad519f5f9c5ec21655500aaab5da537e8cdde37d3f3de1a4eb53"
         }
       ]
     }
