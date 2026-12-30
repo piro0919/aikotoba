@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Aikotoba",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Two-factor authentication codes, sorted by name with your recent ones on top.",
   "icons": {
     "48": "icons/icon-48.png",
