@@ -1,6 +1,7 @@
 import { pickRecent, pushRecent, sortByName, type Account } from "./account";
 import { fillCode } from "./autofill";
-import { deleteAccount, load, saveRecentIds } from "./storage";
+import { readPageQr } from "./page-qr";
+import { deleteAccount, load, savePendingQr, saveRecentIds } from "./storage";
 import { generateTotp, secondsLeft } from "./totp";
 
 const list = document.getElementById("list")!;
@@ -13,6 +14,11 @@ let recentIds: string[] = [];
 const cards: { account: Account; code: HTMLElement; bar: HTMLElement | null; counter: number }[] = [];
 
 importButton.addEventListener("click", async () => {
+  // Capture before opening the import page, which becomes the active tab.
+  const qr = await readPageQr();
+  if (qr) {
+    await savePendingQr(qr);
+  }
   await browser.tabs.create({ url: browser.runtime.getURL("import.html") });
   window.close();
 });

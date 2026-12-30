@@ -10,13 +10,17 @@ Landing page: https://aikotoba.kkweb.io
 
 Download the signed `.xpi` from the [latest release](https://github.com/piro0919/aikotoba/releases/latest) and open it in Firefox. Updates arrive automatically.
 
+## Adding an account while you set it up
+
+With the site's setup QR code fully visible in the tab, scan it with your phone as usual, then open Aikotoba and click the plus icon at the top right. The account is ready to add, so your phone and Aikotoba stay in step.
+
 ## Adding accounts from your phone
 
 1. In Google Authenticator, choose Transfer accounts → Export accounts to show a QR code
 2. In Aikotoba, click the plus icon at the top right, start the camera, and hold the phone up to it
 3. Pick which of the new accounts to add — ones you already have are left out, so you can export everything each time
 
-The setup QR code a site shows works too. Codes are read on your computer and nothing is sent anywhere.
+The camera reads a site's setup QR code too. Codes are read on your computer and nothing is sent anywhere.
 
 To delete an account, point at its card and click ×.
 

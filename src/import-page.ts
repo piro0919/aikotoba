@@ -2,7 +2,7 @@ import { sortByName, type Account } from "./account";
 import { EncryptedBackupError, mergeAccounts, parseBackup, type ParseResult } from "./backup";
 import { parseQr } from "./qr";
 import { startScan } from "./scan";
-import { load, saveAccounts } from "./storage";
+import { load, saveAccounts, takePendingQr } from "./storage";
 
 const input = document.getElementById("file") as HTMLInputElement;
 const result = document.getElementById("result")!;
@@ -77,6 +77,10 @@ function resetScan() {
   showResult("");
 }
 
+async function loadKnownSecrets() {
+  knownSecrets = new Set((await load()).accounts.map((account) => account.secretHex));
+}
+
 function addFound(account: Omit<Account, "id">) {
   const checkbox = document.createElement("input");
   checkbox.type = "checkbox";
@@ -138,7 +142,7 @@ scanButton.addEventListener("click", async () => {
   resetScan();
   scanButton.disabled = true;
   try {
-    knownSecrets = new Set((await load()).accounts.map((account) => account.secretHex));
+    await loadKnownSecrets();
     video.hidden = false;
     stopCamera = await startScan(video, onRead);
     scanButton.textContent = "カメラを止める";
@@ -165,3 +169,10 @@ found.addEventListener("submit", async (event) => {
   resetScan();
   await importAccounts(parsed);
 });
+
+// The popup leaves a code here when the page it was opened on shows one.
+const pendingQr = await takePendingQr();
+if (pendingQr) {
+  await loadKnownSecrets();
+  onRead(pendingQr);
+}
