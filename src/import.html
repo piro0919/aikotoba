@@ -2,17 +2,30 @@
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
-    <title>バックアップを読み込む - Aikotoba</title>
+    <title>アカウントを追加 - Aikotoba</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body class="page">
     <main>
-      <h1>バックアップを読み込む</h1>
-      <label class="file">
-        <input id="file" type="file" accept=".json,.txt,application/json,text/plain" />
-        <span>ファイルを選ぶ</span>
-      </label>
+      <h1>アカウントを追加</h1>
       <p id="result" role="status"></p>
+      <section>
+        <h2>スマートフォンから</h2>
+        <p>Google Authenticatorの「アカウントを移行」→「アカウントのエクスポート」で出るQRコードか、サイトの登録用QRコードをカメラに見せてください。登録済みのものは飛ばします。</p>
+        <button id="scan" class="primary" type="button">カメラでQRコードを読む</button>
+        <video id="camera" muted playsinline hidden></video>
+        <form id="found" hidden>
+          <div id="found-list"></div>
+          <button class="primary" type="submit">選んだものを追加</button>
+        </form>
+      </section>
+      <section>
+        <h2>バックアップから</h2>
+        <label class="file">
+          <input id="file" type="file" accept=".json,.txt,application/json,text/plain" />
+          <span class="primary">ファイルを選ぶ</span>
+        </label>
+      </section>
     </main>
     <script type="module" src="import-page.js"></script>
   </body>

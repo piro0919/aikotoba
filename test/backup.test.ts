@@ -67,7 +67,7 @@ describe("mergeAccounts", () => {
   it("skips accounts already registered", () => {
     const base = { issuer: "A", account: "a", secretHex: "00", digits: 6, period: 30, algorithm: "SHA-1" as const };
     let n = 0;
-    const result = mergeAccounts([{ ...base, id: "x" }], [base, { ...base, account: "b" }], () => `id${n++}`);
+    const result = mergeAccounts([{ ...base, id: "x" }], [{ ...base, account: "renamed" }, { ...base, secretHex: "01" }], () => `id${n++}`);
     expect(result.added).toBe(1);
     expect(result.accounts.map((a) => a.id)).toEqual(["x", "id0"]);
   });

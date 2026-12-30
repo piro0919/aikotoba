@@ -2,13 +2,14 @@
 
 Firefox extension that shows TOTP codes. Built to replace the "Authenticator" extension (authenticator@mymindstorm), whose list order could not be sorted.
 
-## What the first version does (and only this)
+## What it does (and only this)
 
 - Popup: a "最近" section with the last 3 copied accounts, then every account sorted by issuer, then account name. The name-sorted list never reorders on use; that stability is the point.
 - Click a card to copy its code and autofill it into the active tab (`src/autofill.ts`, always on, no setting). Only empty text/number/tel/password inputs (or ones holding an old 6/8-digit code) are candidates, picked in this order: `autocomplete="one-time-code"` → the focused input → an OTP-looking name/id (postal, coupon, promo etc. excluded) → the first non-password input. Split one-digit boxes and inputs inside iframes are not handled.
-- Import page (opened in a tab): reads Authenticator's backup — plain JSON or the one-line `otpauth://` text export.
+- Each card under "すべて" has a × that deletes the account after an in-place confirmation.
+- Import page (opened in a tab): scans QR codes with the camera (`src/scan.ts`, `src/qr.ts`) — Google Authenticator's `otpauth-migration://` export, possibly split over several codes, or a site's `otpauth://` setup code — and lists only the accounts not registered yet, to pick from. It also reads Authenticator's backup — plain JSON or the one-line `otpauth://` text export.
 
-Grow features only when they are actually missed. Next candidate: adding an account by scanning a QR code.
+Grow features only when they are actually missed. Next candidates: reading a setup QR code from the page in the active tab, then listing accounts missing from a phone export as deletion candidates.
 
 ## Decisions
 
@@ -16,7 +17,9 @@ Grow features only when they are actually missed. Next candidate: adding an acco
 - TOTP uses Web Crypto directly (`src/totp.ts`), tested against RFC 6238 vectors.
 - Secrets are stored as hex in `storage.local`, unencrypted. Encrypted Authenticator backups are refused on import.
 - Only `totp` and `hex` entries are imported; `hotp`, `steam`, `battle` and non-SHA algorithms are skipped and counted.
-- Import lives in its own tab because a Firefox popup closes when a file picker opens.
+- Import lives in its own tab because a Firefox popup closes when a file picker or a camera prompt opens.
+- The secret alone decides whether an imported account is a duplicate, so one renamed on the phone is not added twice. The name already in Aikotoba is kept.
+- QR decoding uses the `qr` package, because Firefox has no `BarcodeDetector`.
 - Recent list re-renders on the next popup open, not right after a copy, so cards don't move under the cursor.
 
 ## Commands

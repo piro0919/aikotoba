@@ -26,7 +26,7 @@ interface RawEntry {
   dataType?: unknown;
 }
 
-function toAccount(
+export function toAccount(
   type: string,
   secret: string,
   fields: { issuer?: unknown; account?: unknown; digits?: unknown; period?: unknown; algorithm?: unknown },
@@ -107,7 +107,7 @@ function parseJson(data: Record<string, unknown>): ParseResult {
   return { accounts, skipped };
 }
 
-function parseOtpauthLines(text: string): ParseResult {
+export function parseOtpauthLines(text: string): ParseResult {
   const accounts: Omit<Account, "id">[] = [];
   let skipped = 0;
   for (const line of text.split(/\r?\n/)) {
@@ -164,17 +164,16 @@ export function mergeAccounts(
   incoming: Omit<Account, "id">[],
   createId: () => string,
 ): { accounts: Account[]; added: number } {
-  const keyOf = (account: Omit<Account, "id">) =>
-    `${account.secretHex}\n${account.issuer}\n${account.account}`;
-  const seen = new Set(existing.map(keyOf));
+  // The secret alone identifies an account, so one renamed on the phone isn't
+  // added a second time.
+  const seen = new Set(existing.map((account) => account.secretHex));
   const accounts = [...existing];
   let added = 0;
   for (const account of incoming) {
-    const key = keyOf(account);
-    if (seen.has(key)) {
+    if (seen.has(account.secretHex)) {
       continue;
     }
-    seen.add(key);
+    seen.add(account.secretHex);
     accounts.push({ ...account, id: createId() });
     added++;
   }

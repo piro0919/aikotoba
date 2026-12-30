@@ -1,6 +1,6 @@
 import { pickRecent, pushRecent, sortByName, type Account } from "./account";
 import { fillCode } from "./autofill";
-import { load, saveRecentIds } from "./storage";
+import { deleteAccount, load, saveRecentIds } from "./storage";
 import { generateTotp, secondsLeft } from "./totp";
 
 const list = document.getElementById("list")!;
@@ -63,6 +63,51 @@ function createCard(account: Account): HTMLElement {
   return card;
 }
 
+// Wraps a card with a delete button. A lost secret can't be recovered, so it
+// asks once more in the card's place.
+function createDeletableCard(account: Account): HTMLElement {
+  const label = [account.issuer, account.account].filter(Boolean).join(" / ");
+  const row = document.createElement("div");
+  row.className = "row";
+  const card = createCard(account);
+
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.className = "delete";
+  remove.textContent = "×";
+  remove.title = "削除";
+  remove.setAttribute("aria-label", `${label}を削除`);
+  row.append(card, remove);
+
+  remove.addEventListener("click", () => {
+    const confirm = document.createElement("div");
+    confirm.className = "confirm";
+    const question = document.createElement("p");
+    question.textContent = `${label}を削除しますか？元に戻せません。`;
+    const cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.textContent = "やめる";
+    const accept = document.createElement("button");
+    accept.type = "button";
+    accept.className = "danger";
+    accept.textContent = "削除する";
+    confirm.append(question, cancel, accept);
+    row.replaceChildren(confirm);
+    cancel.focus();
+
+    cancel.addEventListener("click", () => {
+      row.replaceChildren(card, remove);
+      remove.focus();
+    });
+    accept.addEventListener("click", async () => {
+      accept.disabled = true;
+      await deleteAccount(account.id);
+      await render();
+    });
+  });
+  return row;
+}
+
 async function autofill(value: string) {
   const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
   if (tab?.id === undefined) {
@@ -79,11 +124,11 @@ async function autofill(value: string) {
   }
 }
 
-function createSection(title: string, accounts: Account[]): HTMLElement {
+function createSection(title: string, cards: HTMLElement[]): HTMLElement {
   const section = document.createElement("section");
   const heading = document.createElement("h2");
   heading.textContent = title;
-  section.append(heading, ...accounts.map(createCard));
+  section.append(heading, ...cards);
   return section;
 }
 
@@ -115,26 +160,28 @@ async function tick() {
 async function render() {
   const stored = await load();
   recentIds = stored.recentIds;
+  cards.length = 0;
+  list.replaceChildren();
 
+  headerBar.hidden = stored.accounts.length === 0;
   if (stored.accounts.length === 0) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "empty";
-    button.textContent = "バックアップを読み込む";
+    button.textContent = "アカウントを追加";
     button.addEventListener("click", () => importButton.click());
     list.append(button);
     return;
   }
 
-  headerBar.hidden = false;
   const recent = pickRecent(stored.accounts, recentIds);
   if (recent.length > 0) {
-    list.append(createSection("最近", recent));
+    list.append(createSection("最近", recent.map(createCard)));
   }
-  list.append(createSection("すべて", sortByName(stored.accounts)));
+  list.append(createSection("すべて", sortByName(stored.accounts).map(createDeletableCard)));
 
   await tick();
-  setInterval(tick, 1000);
 }
 
 render();
+setInterval(tick, 1000);

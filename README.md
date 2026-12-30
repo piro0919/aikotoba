@@ -10,10 +10,20 @@ Landing page: https://aikotoba.kkweb.io
 
 Download the signed `.xpi` from the [latest release](https://github.com/piro0919/aikotoba/releases/latest) and open it in Firefox. Updates arrive automatically.
 
+## Adding accounts from your phone
+
+1. In Google Authenticator, choose Transfer accounts → Export accounts to show a QR code
+2. In Aikotoba, click the plus icon at the top right, start the camera, and hold the phone up to it
+3. Pick which of the new accounts to add — ones you already have are left out, so you can export everything each time
+
+The setup QR code a site shows works too. Codes are read on your computer and nothing is sent anywhere.
+
+To delete an account, point at its card and click ×.
+
 ## Moving from Authenticator
 
 1. In Authenticator, open the settings (gear icon) → Backup, and download an unencrypted backup file
-2. In Aikotoba, click the download icon at the top right and pick that file
+2. In Aikotoba, click the plus icon at the top right and pick that file
 3. Delete the backup file afterwards — it holds every secret in plain text
 
 ## Development

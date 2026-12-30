@@ -12,7 +12,7 @@ export interface Account {
 
 const collator = new Intl.Collator("ja", { sensitivity: "base", numeric: true });
 
-export function sortByName(accounts: Account[]): Account[] {
+export function sortByName<T extends Pick<Account, "issuer" | "account">>(accounts: T[]): T[] {
   return [...accounts].sort(
     (a, b) => collator.compare(a.issuer, b.issuer) || collator.compare(a.account, b.account),
   );
