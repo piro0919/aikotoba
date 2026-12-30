@@ -9,7 +9,7 @@
     "viewOnGithub": "GitHub",
     "note": "無料 · MIT ライセンス · 通信なし · Firefox 140 以降",
     "title": "2段階認証のコードを、\nブラウザでひと押し。",
-    "migrate": "Authenticator のバックアップから、そのまま移れます。"
+    "migrate": "スマートフォンの Google Authenticator から、QR コードで移せます。Firefox 拡張の Authenticator のバックアップも読み込めます。"
   },
   "Mockup": {
     "recent": "最近",

@@ -1,4 +1,4 @@
-import { Coffee, Download } from "lucide-react";
+import { Coffee, Download, Plus } from "lucide-react";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
@@ -135,7 +135,7 @@ function PopupMockup({ allLabel, copiedLabel, recentLabel }: MockupProps): React
     <div className="mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-card-line bg-card shadow-[0_30px_60px_-30px_rgba(42,29,23,0.35)]">
       <div className="relative flex items-center justify-between px-4 py-3">
         <p className="text-sm font-semibold">Aikotoba</p>
-        <Download className="text-ink-2" size={16} strokeWidth={2} />
+        <Plus className="text-ink-2" size={16} strokeWidth={2} />
         <span
           aria-hidden="true"
           className="countdown absolute inset-x-0 bottom-0 h-[3px] origin-left bg-shu"

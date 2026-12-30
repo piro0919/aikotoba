@@ -9,7 +9,7 @@
     "viewOnGithub": "GitHub",
     "note": "Free · MIT licensed · No network access · Firefox 140+",
     "title": "Two-factor codes,\none click in your browser.",
-    "migrate": "Coming from Authenticator? Import its backup and you're set."
+    "migrate": "Bring your accounts from Google Authenticator by QR code, or from the Authenticator extension with its backup."
   },
   "Mockup": {
     "recent": "Recent",
